@@ -64,3 +64,11 @@ export const projectThemes: Record<string, ProjectTheme> = {
     number: "08",
   },
 };
+
+export const fallbackTheme: ProjectTheme = {
+  emoji: "◆",
+  gradient: "from-stone-50 via-slate-50 to-zinc-50 dark:from-slate-850 dark:to-ink",
+  accent: "border-gold/25 bg-gold/10",
+  accentText: "text-gold-dim dark:text-gold",
+  number: "—",
+};

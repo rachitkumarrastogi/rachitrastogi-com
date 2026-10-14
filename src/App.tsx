@@ -5,6 +5,7 @@ import { About } from "./components/sections/About";
 import { JourneyMap } from "./components/journey/JourneyMap";
 import { ProjectShowcase } from "./components/projects/ProjectShowcase";
 import { Expertise } from "./components/sections/Expertise";
+import { Advising } from "./components/sections/Advising";
 import { CareerSnapshot } from "./components/sections/CareerSnapshot";
 import { Education } from "./components/sections/Education";
 import { Contact } from "./components/sections/Contact";
@@ -25,6 +26,7 @@ export default function App() {
         <JourneyMap />
         <ProjectShowcase />
         <Expertise />
+        <Advising />
         <CareerSnapshot />
         <Education />
         <Contact />

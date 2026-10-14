@@ -6,9 +6,11 @@ const navLinks = [
   { href: "#life", label: "Life" },
   { href: "#work", label: "Work" },
   { href: "#expertise", label: "Expertise" },
+  { href: "#advising", label: "Advising" },
   { href: "#career", label: "Career" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
+  { href: "https://jobs.rachitrastogi.com", label: "JobAgent" },
 ];
 
 export function Header() {

@@ -1,5 +1,5 @@
-import { projects, type Project } from "../../data/projects";
-import { projectThemes } from "../../data/projectThemes";
+import { projects, workHeadlineStats, type Project } from "../../data/projects";
+import { fallbackTheme, projectThemes } from "../../data/projectThemes";
 import { profile } from "../../data/profile";
 import { ScrollArrow } from "../layout/ScrollArrow";
 
@@ -24,8 +24,12 @@ function ProjectPanel({
   project: Project;
   index: number;
 }) {
-  const theme = projectThemes[project.id];
+  const theme = projectThemes[project.id] ?? fallbackTheme;
   const reversed = index % 2 === 1;
+  const primaryHref = project.live ?? project.github;
+  const primaryLabel = project.live
+    ? `${liveLabel(project.live)} ↗`
+    : "View on GitHub ↗";
 
   return (
     <div className="cv-auto relative px-6 py-6 md:py-8">
@@ -122,23 +126,30 @@ function ProjectPanel({
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-gold-light dark:text-ink"
-            >
-              View on GitHub ↗
-            </a>
-            {project.live && (
+            {primaryHref && (
               <a
-                href={project.live}
+                href={primaryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-gold-light dark:text-ink"
+              >
+                {primaryLabel}
+              </a>
+            )}
+            {project.live && project.github && (
+              <a
+                href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-2 rounded-xl border-2 bg-transparent px-5 py-2.5 text-sm font-bold ${theme.accentText} border-current`}
               >
-                {liveLabel(project.live)} ↗
+                GitHub ↗
               </a>
+            )}
+            {!project.live && !project.github && (
+              <span className="inline-flex items-center rounded-xl border border-line px-5 py-2.5 text-sm font-medium text-muted dark:border-white/10">
+                Private build
+              </span>
             )}
             {project.links?.map((link) => (
               <a
@@ -173,8 +184,8 @@ export function ProjectShowcase() {
         <p className="section-label">Projects & open source</p>
         <h2 className="section-title mt-3">What I build</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-body">
-          AI platforms, agent infrastructure, and tools built outside the
-          day job.
+          AI platforms, agent infrastructure, venture builds, and tools outside
+          the day job.
         </p>
         <a
           href={profile.github}
@@ -184,6 +195,19 @@ export function ProjectShowcase() {
         >
           @{profile.githubUsername} on GitHub
         </a>
+
+        <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+          {workHeadlineStats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <dd className="font-serif text-3xl text-ink dark:text-cream md:text-4xl">
+                {stat.value}
+              </dd>
+              <dt className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+                {stat.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {projects.map((project, i) => (

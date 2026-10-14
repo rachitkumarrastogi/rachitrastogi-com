@@ -2,7 +2,8 @@ export type ProjectCategory =
   | "ai-platform"
   | "open-source"
   | "devtools"
-  | "family";
+  | "family"
+  | "venture";
 
 export type ProjectStatus = "live" | "active" | "open-source";
 
@@ -23,7 +24,8 @@ export interface Project {
   description: string;
   stack: string[];
   category: ProjectCategory;
-  github: string;
+  /** Public repo when available; omit for private builds. */
+  github?: string;
   live?: string;
   /** Card visual under public/ — Gemini art or live product screenshot. */
   image?: string;
@@ -49,15 +51,15 @@ export const projects: Project[] = [
     github: "https://github.com/rachitkumarrastogi/ace-bench",
     image: "/projectsThumbnails/aceBench.png",
     stats: [
-      { label: "Corpus", value: "~1000 repos" },
-      { label: "Cutoff", value: "pre-2021 PRs" },
-      { label: "Django freeze", value: "6,125 PRs" },
-      { label: "Langs", value: "Py · JS · Go · Rust+" },
+      { label: "Harvested", value: "334k PRs" },
+      { label: "Repos done", value: "82 / ~1000" },
+      { label: "Django freeze", value: "6,125" },
+      { label: "Cutoff", value: "pre-2021" },
     ],
     highlights: [
       "Human harvest → pattern prior → sandbox agent → ACE Index",
-      "Frozen Django baseline (6,125 pre-2021 merges) + Flask, Express, Cobra, Clap kickoff",
-      "Measures AST/file bloat vs human patch — efficiency, not just green tests",
+      "334k pre-2021 merged PRs across 82 repos (corpus rolling toward ~1000)",
+      "Frozen Django baseline (6,125) + Flask, Express, Cobra, Clap kickoff",
     ],
     status: "open-source",
   },
@@ -104,6 +106,12 @@ export const projects: Project[] = [
     category: "ai-platform",
     github: "https://github.com/agentpromptregistry/apregistry-prompt",
     image: "/projectsThumbnails/APRegistry-Catalog.png",
+    stats: [
+      { label: "Prompts", value: "4,900+" },
+      { label: "Shape", value: "Role kits" },
+      { label: "Scope", value: "Multi-industry" },
+      { label: "Use", value: "Production" },
+    ],
     highlights: [
       "4,900+ packaged agent role prompts",
       "Industry-organized taxonomy",
@@ -113,18 +121,30 @@ export const projects: Project[] = [
   },
   {
     id: "apregistry",
-    title: "AP Registry",
-    tagline: "Agent prompt registry platform",
+    title: "APX — Agent Prompt Exchange",
+    tagline: "CLI + registry for versioned system prompts",
     description:
-      "Registry and discovery platform for agent prompts — search, moderation, and distribution for production agent systems.",
-    stack: ["TypeScript", "Node.js", "Registry API"],
+      "npm-style distribution for AI system prompts — authors publish with APX CLI, consumers search in plain English and install prompts into agent workflows. Registry server covers semantic search, ratings, moderation, and admin.",
+    stack: ["TypeScript", "Express", "CLI", "Semantic search", "Homebrew"],
     category: "ai-platform",
     github: "https://github.com/agentpromptregistry/apregistry",
     image: "/projectsThumbnails/APRegistry.png",
+    links: [
+      {
+        label: "Homebrew tap",
+        href: "https://github.com/agentpromptregistry/homebrew-tap",
+      },
+    ],
+    stats: [
+      { label: "CLI", value: "apx" },
+      { label: "Search", value: "Semantic" },
+      { label: "Catalog", value: "4,900+" },
+      { label: "Distro", value: "npm-like" },
+    ],
     highlights: [
-      "Centralized prompt discovery",
-      "Moderation & ops workflows",
-      "Production deployment ready",
+      "apx publish / search / install lifecycle",
+      "Semantic + hybrid prompt discovery",
+      "Catalog sync from 4,900+ role packages",
     ],
     status: "active",
   },
@@ -138,6 +158,12 @@ export const projects: Project[] = [
     category: "ai-platform",
     github: "https://github.com/rachitkumarrastogi/VectorSentry",
     image: "/projectsThumbnails/VectorSentry.png",
+    stats: [
+      { label: "Embedding", value: "512-d" },
+      { label: "Enroll", value: "In-browser" },
+      { label: "Match", value: "Cosine" },
+      { label: "Action", value: "Takedown" },
+    ],
     highlights: [
       "512-d face embedding enrollment in-browser",
       "Automated crawl & match engine",
@@ -174,6 +200,12 @@ export const projects: Project[] = [
     live: "https://careerflow360.com",
     image: "/projectsThumbnails/careerflow360.png",
     imageFit: "top",
+    stats: [
+      { label: "Colleges", value: "6,000+" },
+      { label: "Majors", value: "400+" },
+      { label: "Careers", value: "1,000+" },
+      { label: "Data", value: "Scorecard" },
+    ],
     highlights: [
       "College Explorer — 6,000+ accredited schools",
       "Career match, ROI tools, shortlist & compare",
@@ -194,7 +226,7 @@ export const projects: Project[] = [
     highlights: [
       "Mathematical problem solving",
       "Algorithm design practice",
-      "Pinned on GitHub profile",
+      "Long-running craft of code + math",
     ],
     status: "open-source",
   },
@@ -205,4 +237,13 @@ export const categoryLabels: Record<ProjectCategory, string> = {
   "open-source": "Open Source",
   devtools: "Developer Tools",
   family: "Family Build",
+  venture: "Venture Build",
 };
+
+/** Quiet Work-section headline metrics — scope of work, not vanity stars. */
+export const workHeadlineStats: ProjectStat[] = [
+  { label: "ACE PRs harvested", value: "334k" },
+  { label: "Unity MCP tools", value: "130+" },
+  { label: "Agent prompts", value: "4.9k" },
+  { label: "Colleges indexed", value: "6k+" },
+];
