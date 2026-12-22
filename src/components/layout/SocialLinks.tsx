@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { SocialLink } from "../../data/profile";
 
 const iconClass = "h-5 w-5";
@@ -42,7 +43,7 @@ function EmailIcon() {
   );
 }
 
-const icons: Record<string, () => JSX.Element> = {
+const icons: Record<string, () => ReactNode> = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   stackoverflow: StackOverflowIcon,
